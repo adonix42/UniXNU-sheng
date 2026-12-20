@@ -10,7 +10,7 @@
 #if defined(__APPLE__) && defined(XNU_TARGET_OS_OSX)
 #define SHENG_SNS_DC __attribute__((section("__DATA,__firmware")))
 #elif defined(__APPLE__)
-#define SHENG_SNS_DC __attribute__((section("__DATA_CONST,__const")))
+#define SHENG_SNS_DC __attribute__((section("__TEXT,__const")))
 #else
 #define SHENG_SNS_DC
 #endif
