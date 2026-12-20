@@ -84,7 +84,7 @@ jobs:
             fi
           }
           UNIXNU_REF=$(resolve_ref "UniXNU/UniXNU" "$INPUT_UNIXNU_REF")
-          NATIVEMETAL_REF="db624fa171b0a414a6fd400b20a479749941d123"
+          NATIVEMETAL_REF="6c2f72583fa02a633d79f3314bf11ab974bbd2ef"
           EFFECTIVE_PAGE="$PAGE_INPUT"
           case "$OS_INPUT" in
             macos)
@@ -132,7 +132,7 @@ jobs:
           submodules: recursive
       - uses: actions/checkout@v4
         with:
-          repository: UniXNU/NativeMetal
+          repository: adonix42/NativeMetal
           ref: ${{ steps.refs.outputs.nativemetal_ref }}
           path: NativeMetal
       - uses: actions/checkout@v4
