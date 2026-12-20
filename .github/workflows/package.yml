@@ -83,7 +83,7 @@ jobs:
               echo "main"
             fi
           }
-          UNIXNU_REF=$(resolve_ref "UniXNU/UniXNU" "$INPUT_UNIXNU_REF")
+          UNIXNU_REF="${INPUT_UNIXNU_REF:-f10b5e9b94ddc22e310d7289b1186e2e74b65da6}"
           NATIVEMETAL_REF="6c2f72583fa02a633d79f3314bf11ab974bbd2ef"
           EFFECTIVE_PAGE="$PAGE_INPUT"
           case "$OS_INPUT" in
