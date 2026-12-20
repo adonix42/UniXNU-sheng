@@ -269,9 +269,16 @@ fi
 # Prepare Ath12kWifi upstream Linux driver sources when Wi-Fi is enabled.
 WIFI_FETCH="$DEVICE/drivers/Ath12kWifi/tools/fetch-sources.py"
 if [ "$NO_DEPS" = 0 ] && [ -f "$WIFI_FETCH" ]; then
-  if [ ! -d "$DEVICE/drivers/Ath12kWifi/deps/linux" ]; then
-    python3 "$WIFI_FETCH"
-  fi
+  for attempt in 1 2 3 4 5; do
+    if python3 "$WIFI_FETCH"; then
+      break
+    fi
+    if [ "$attempt" -eq 5 ]; then
+      echo "Ath12kWifi source fetch failed after $attempt attempts" >&2
+      exit 1
+    fi
+    sleep $((5 * attempt))
+  done
 fi
 
 # Handle proprietary vendor firmware extraction cleanly (uses @fetch mirror when VENDOR_SOURCE is unset).
